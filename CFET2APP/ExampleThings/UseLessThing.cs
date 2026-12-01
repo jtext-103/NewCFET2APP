@@ -42,7 +42,7 @@ namespace Jtext103.CFET2.CFET2App.ExampleThings
         [Cfet2Status]
         public int OtherBase(string otherBaseUri)
         {
-            var otherBaseValue =(int) MyHub.TryGetResourceSampleWithUri(otherBaseUri).ObjectVal;
+            var otherBaseValue = Convert.ToInt32(MyHub.TryGetResourceSampleWithUri(otherBaseUri).ObjectVal);
             return Base * otherBaseValue;
         }
 

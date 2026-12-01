@@ -106,6 +106,23 @@ public sealed class MQTTStandardHostIntegrationTests
         Assert.AreEqual(1, (await app.Read("/device/Value", ct)).Value<int>());
         await broker.Start(ct); await app.WaitStatus(s => s["IsConnected"]!.Value<bool>(), ct);
     }
+    [TestMethod] public async Task OversizedMqttEventIsNotSentAndLogsErrorToStandardAppConsole()
+    {
+        Require();
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(25));
+        var ct = limit.Token;
+        using var broker = await MQTTIsolatedBroker.Create("allow_anonymous true\n", ct);
+        await using var app = await MQTTStandardHostProcess.Start(
+            broker.Port, true, false, configure: config => config["MqttEventSendMaxPayloadBytes"] = 1);
+        await app.WaitStarted(ct);
+        var before = await app.WaitStatus(s => s["IsConnected"]!.Value<bool>() && s["LocalResourcesReady"]!.Value<bool>(), ct);
+        var invalid = before["Publisher"]!["Invalid"]!.Value<long>();
+        await app.Publish(42, ct);
+        var after = await app.WaitStatus(s => s["Publisher"]!["Invalid"]!.Value<long>() > invalid, ct);
+        Assert.AreEqual(before["Publisher"]!["Submitted"]!.Value<long>(), after["Publisher"]!["Submitted"]!.Value<long>());
+        StringAssert.Contains(await app.OversizedEventLog.WaitAsync(ct), "event dropped code=MessageTooLarge eventSource=/device/Value eventType=changed limitBytes=1");
+    }
+
     [TestMethod] public async Task InvalidMqttConfigurationTerminatesStandardAppBeforeHttpStarts()
     {
         Require(); using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(15));

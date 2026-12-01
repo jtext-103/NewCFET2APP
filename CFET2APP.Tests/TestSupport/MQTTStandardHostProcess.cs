@@ -10,11 +10,13 @@ internal sealed class MQTTStandardHostProcess : IAsyncDisposable
 {
     private readonly Process process;
     private readonly Task<string> output, error;
+    private readonly TaskCompletionSource<string> oversizedEventLog = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool booted;
     private readonly string directory;
     private readonly HttpClient http = new(new HttpClientHandler { UseProxy = false });
     public string Origin { get; }
     public int WebSocketOffset { get; }
+    public Task<string> OversizedEventLog => oversizedEventLog.Task;
     public static int FreePort()
     {
         using var socket = new TcpListener(IPAddress.Loopback, 0); socket.Start();
@@ -33,6 +35,7 @@ internal sealed class MQTTStandardHostProcess : IAsyncDisposable
         {
             text.AppendLine(line);
             if (line.Contains("Cfet2 host running without CLI", StringComparison.Ordinal)) Volatile.Write(ref booted, true);
+            if (line.Contains("event dropped code=MessageTooLarge", StringComparison.Ordinal)) oversizedEventLog.TrySetResult(line);
         }
         return text.ToString();
     }
@@ -40,7 +43,8 @@ internal sealed class MQTTStandardHostProcess : IAsyncDisposable
     {
         while (!Volatile.Read(ref booted)) { await CheckRunning(); await Task.Delay(20, ct); }
     }
-    public static async Task<MQTTStandardHostProcess> Start(int brokerPort, bool publishMqtt, bool publishWs, bool invalid = false, int? wsOffset = null, Action<JObject>? configure = null)
+    public static async Task<MQTTStandardHostProcess> Start(int brokerPort, bool publishMqtt, bool publishWs,
+        bool invalid = false, int? wsOffset = null, Action<JObject>? configure = null)
     {
         var directory = Path.Combine(Path.GetTempPath(), "cfet-mqtt-standard-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory); Directory.CreateDirectory(Path.Combine(directory, "thingConfig", "device"));

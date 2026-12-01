@@ -2,6 +2,8 @@
   "IP": "http://127.0.0.1",
   "Port": "8000",
   "Accept": "Json",
+  "encoding": "json",
+  "PerformanceLevel": 0,
   "EventPublishTransports": ["WebSocket"],
   "HttpEventSubscriptionTransport": "WebSocket",
   "WebSocketPortOffset": 1,
@@ -13,5 +15,6 @@
   "MqttDemandRenewIntervalSeconds": 300,
   "MqttResourceLeaseTimeoutSeconds": 600,
   "MqttLeaseScanIntervalSeconds": 1,
-  "MqttOperationTimeoutSeconds": 10
+  "MqttOperationTimeoutSeconds": 10,
+  "MqttEventSendMaxPayloadBytes": 65536
 }

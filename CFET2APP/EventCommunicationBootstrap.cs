@@ -21,7 +21,9 @@ namespace Jtext103.CFET2.CFET2App
             {
                 EnableServer = enableServer,
                 ListenUri = enableServer ? new Uri(httpHost + ":" + configuration.GetWebSocketPort(httpPort)) : null,
-                ResubscribeInterval = resubscribeInterval
+                ResubscribeInterval = resubscribeInterval,
+                EventEncoding = GlobalConfig.EventEncoding,
+                DefaultPerformanceLevel = GlobalConfig.EventPerformanceLevel
             };
         }
         internal static MQTTCommunicationOptions CreateMqttOptions(EventCommunicationConfiguration configuration)
@@ -33,6 +35,7 @@ namespace Jtext103.CFET2.CFET2App
                 BrokerHost = mqtt.BrokerHost, BrokerPort = mqtt.BrokerPort,
                 SourceHttpBaseUri = mqtt.SourceHttpBaseUri,
                 PublishLocalEvents = configuration.EventPublishTransports.Contains(EventTransport.Mqtt),
+                EventSendMaxPayloadBytes = mqtt.EventSendMaxPayloadBytes,
                 KeepAlivePeriod = TimeSpan.FromSeconds(mqtt.KeepAliveSeconds),
                 OperationTimeout = TimeSpan.FromSeconds(mqtt.OperationTimeoutSeconds),
                 DemandRenewInterval = TimeSpan.FromSeconds(mqtt.DemandRenewIntervalSeconds),

@@ -2,8 +2,6 @@
 
 ## Cfet2NoEvent
 
-使用正式 NuGet 包：Core `3.3.0`、HTTP `1.1.3`、WebSocket `1.2.2`、MQTT `1.1.2`。这些版本支持 Cfet2NoEvent；直接从 nuget.org 恢复，无需本地 feed。
-
 资源可使用 `[Cfet2Status, Cfet2NoEvent]` 或 `[Cfet2Config, Cfet2NoEvent]`。消费 `SubscribeResource` 结果时先检查 `Status`，`Skipped` 的 `InitialValue` 为 null，Token 可安全释放。与 `Cfet2Event` 同时标记会在注册时失败。
 
 
@@ -15,7 +13,7 @@ CFET2 的宿主应用与交互式命令行。它初始化 `CFET2Host`、挂载 T
 - 提供 `get`、`set`、`invoke`、`list`、`goto`、`exit` 等命令及交互式补全。
 - 使用 Autofac 装配应用；NLog 负责 CFET 日志，`appsettings.json` 的 `Logging` 节配置 ASP.NET Core 服务日志。
 - 包含 `ExampleThing`，可作为 Thing 开发和动态加载的参考。
-- 默认加载 HTTP、WebSocket；只有事件发布或 HTTP 事件订阅明确选择 `Mqtt` 才加载 MQTT 模块并连接 Broker。省略 MQTT 配置时不会启动 MQTT。
+- 默认加载 HTTP 和 WebSocket。事件发布或 HTTP 事件订阅选择 `Mqtt` 时，应用加载 MQTT 模块并连接 Broker。
 
 ## 快速开始
 
@@ -23,7 +21,7 @@ CFET2 的宿主应用与交互式命令行。它初始化 `CFET2Host`、挂载 T
 
 ### 依赖与本地验证
 
-APP 固定引用 Core 3.3.0、HTTP 1.1.3、WebSocket 1.2.2 和 MQTT 1.1.2 NuGet 包；ExampleThing 使用相同 Core 版本。只需检出本仓库，无需同级模块源码。APP 不配置 CI，不发布 NuGet。
+独立检出本仓库即可从 NuGet.org 还原 Core `3.3.1`、HTTP `1.1.3`、WebSocket `1.2.3`、MQTT `1.1.4` 和 MessagePack `3.1.12`。ExampleThing 同样引用 Core `3.3.1`。CFET2App 以应用程序形式构建和交付。
 
 ```powershell
 dotnet restore CFET2APP.sln
@@ -65,35 +63,25 @@ cd .\CFET2APP\bin\Debug\net10.0
 
 ### 运行配置
 
-程序在启动时从**进程工作目录**读取 `GlobalConfig.json`；该文件为必需配置。`IP`、`Port` 和 `Accept` 均为必填项，`LogRetentionDays` 可选。
+启动时需要在**进程工作目录**提供 `GlobalConfig.json`。最小配置包含三个必填字段：
 
 ```json
 {
   "IP": "http://localhost",
   "Port": "8002",
-  "Accept": "Json",
-  "LogRetentionDays": 30
+  "Accept": "Json"
 }
 ```
 
-- `IP` 和 `Port` 共同构成 HTTP 服务地址。
-- `Accept` 会传给 HTTP 通信模块，决定其接受的数据格式。
-- WebSocket 通信模块使用 IP 与 `Port + WebSocketPortOffset` 建立服务地址，偏移默认 1，须为正整数且结果端口不超过 65535。HTTP 事件订阅传输由 HttpEventSubscriptionTransport 选择，默认 WebSocket；EventPublishTransports 默认仅 WebSocket。支持 MQTT 发布及订阅，配置方式见 [事件通信配置](CFET2APP/Config/README.md)。
-- `LogRetentionDays` 控制按日期生成的日志文件保留天数；未提供、为空或非法时默认保留 7 天，设为 `0` 时不启动日志清理任务。
-- `ResourceObservationIntervalMs` 设置符合资格的未标记 `[Cfet2Event]` 标量和容器资源自动观测周期（毫秒）。正整数生效；未提供、为空、非整数或不大于 0 时使用默认 500 ms。启动时先加载配置，再创建 Hub；修改配置后需重启，不支持自动热更新。
+`IP` 和 `Port` 组成 HTTP 监听地址，`Accept` 指定 APP 请求远端 HTTP 资源时偏好的响应格式。省略其余字段时，默认通过 WS 发布和订阅事件，WS 请求 JSON 编码和级别 `0`，监听端口为 HTTP 端口加 `1`。修改配置后重启应用。所有字段的用途、允许值和缺省值见 [GlobalConfig.json 配置表](CFET2APP/Config/README.md#字段说明)。
 
 ### 已实现的观察与发布配置
 
 - AutoObserveList / AutoDenyList 支持 Path 或 Regex 规则；前者在全部 Thing.Start 成功后建立常驻观察，后者禁止自动轮询，两者都不屏蔽主动事件。常驻观察与资源订阅、独立句柄共享任务，最后一个观察需求释放后才停止。
 - 数组、精确 `List<T>`、`Dictionary<TKey, TValue>` 支持独立快照内容比较，元素及字典值递归受支持；字典键限标量。所有含参数 getter（包括默认参数和 params）都不轮询。
-- ResourceMinDelta 默认 0，ResourceMinDeltaOverrides 按本地基础资源路径覆盖；阈值仅作用于数值标量，容器仍按内容比较。自动观察和 Thing.PublishResourceIfChanged 共用阈值配置，直接 Publish/PublishResource 不使用阈值。
-- ResourceSlowGetThresholdMs 默认 100 ms，用于 Core 观察读取的慢 Get 报警，不强制中止 getter。
+- 自动观察和 `Thing.PublishResourceIfChanged` 共用数值变化阈值，容器仍按内容比较。直接 `Publish` 或 `PublishResource` 会按调用发布。 [观测与变化发布字段](CFET2APP/Config/README.md#资源观测与变化发布)
 
-这些配置在创建 Core 前加载，修改后重启生效；字段校验见 [Core 当前说明](../newcfet2core/README.md)。当前引用的 Core 3.3.0 包包含这些功能。
-
-### WebSocket 重订阅与并发配置
-
-`GlobalConfig.json` 可设置 `WebSocketResubscribeIntervalMs`，控制重连恢复时相邻订阅发送的间隔。APP 默认 10 ms；0 表示不额外等待；缺失、空、负数或非整数回退到 10 ms。APP 会将该值传给模块的 `ResubscribeInterval`；直接使用模块而不覆盖该选项时默认是 50 ms。
+### WebSocket 并发配置
 
 启动前还可设置以下环境变量，只有正整数生效，其余值保留模块默认值：
 
