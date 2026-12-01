@@ -23,5 +23,4 @@ DOCUMENT_REVIEW_CHECKLIST.md
 NUGET_RELEASE_REVIEW.md
 
 # Generated build outputs
-bin/
 TestResults/

@@ -9,12 +9,12 @@
       "CFET2APP/2.0.0": {
         "dependencies": {
           "Autofac": "9.1.0",
-          "CFET2Core": "3.3.0-noevent.3",
+          "CFET2Core": "3.3.1",
           "ExampleThing": "1.0.0",
-          "Jtext103.CFET2.HTTPCommunicationModule": "1.1.0-noevent.3",
-          "Jtext103.CFET2.MQTTCommunicationModule": "1.1.0-noevent.3",
-          "Jtext103.CFET2.WebSocketCommunicationModule": "1.2.0-noevent.3",
-          "MessagePack": "3.1.8",
+          "Jtext103.CFET2.HTTPCommunicationModule": "1.1.3",
+          "Jtext103.CFET2.MQTTCommunicationModule": "1.1.4",
+          "Jtext103.CFET2.WebSocketCommunicationModule": "1.2.3",
+          "MessagePack": "3.1.12",
           "Microsoft.CodeAnalysis.CSharp": "5.3.0",
           "NLog": "6.1.3",
           "Newtonsoft.Json": "13.0.4",
@@ -33,72 +33,73 @@
           }
         }
       },
-      "CFET2Core/3.3.0-noevent.3": {
+      "CFET2Core/3.3.1": {
         "dependencies": {
           "NLog": "6.1.3",
           "Newtonsoft.Json": "13.0.4"
         },
         "runtime": {
           "lib/netstandard2.0/CFET2Core.dll": {
-            "assemblyVersion": "3.3.0.0",
-            "fileVersion": "3.3.0.0"
+            "assemblyVersion": "3.3.1.0",
+            "fileVersion": "3.3.1.0"
           }
         }
       },
-      "Jtext103.CFET2.HTTPCommunicationModule/1.1.0-noevent.3": {
+      "Jtext103.CFET2.HTTPCommunicationModule/1.1.3": {
         "dependencies": {
-          "CFET2Core": "3.3.0-noevent.3",
-          "MessagePack": "3.1.8",
+          "CFET2Core": "3.3.1",
+          "MessagePack": "3.1.12",
           "Newtonsoft.Json": "13.0.4"
         },
         "runtime": {
           "lib/net10.0/HTTPCommunicationModule.dll": {
-            "assemblyVersion": "1.1.0.0",
-            "fileVersion": "1.1.0.0"
+            "assemblyVersion": "1.1.3.0",
+            "fileVersion": "1.1.3.0"
           }
         }
       },
-      "Jtext103.CFET2.MQTTCommunicationModule/1.1.0-noevent.3": {
+      "Jtext103.CFET2.MQTTCommunicationModule/1.1.4": {
         "dependencies": {
-          "CFET2Core": "3.3.0-noevent.3",
+          "CFET2Core": "3.3.1",
           "MQTTnet": "5.2.0.1603"
         },
         "runtime": {
           "lib/net10.0/MQTTCommunicationModule.dll": {
-            "assemblyVersion": "1.1.0.0",
-            "fileVersion": "1.1.0.0"
+            "assemblyVersion": "1.1.4.0",
+            "fileVersion": "1.1.4.0"
           }
         }
       },
-      "Jtext103.CFET2.WebSocketCommunicationModule/1.2.0-noevent.3": {
+      "Jtext103.CFET2.WebSocketCommunicationModule/1.2.3": {
         "dependencies": {
-          "CFET2Core": "3.3.0-noevent.3",
+          "CFET2Core": "3.3.1",
+          "MessagePack": "3.1.12",
           "Newtonsoft.Json": "13.0.4"
         },
         "runtime": {
           "lib/net10.0/WebSocketCommunicationModule.dll": {
-            "assemblyVersion": "1.2.0.0",
-            "fileVersion": "1.2.0.0"
+            "assemblyVersion": "1.2.3.0",
+            "fileVersion": "1.2.3.0"
           }
         }
       },
-      "MessagePack/3.1.8": {
+      "MessagePack/3.1.12": {
         "dependencies": {
-          "MessagePack.Annotations": "3.1.8",
+          "MessagePack.Annotations": "3.1.12",
           "Microsoft.NET.StringTools": "17.11.4"
         },
         "runtime": {
           "lib/net9.0/MessagePack.dll": {
-            "assemblyVersion": "3.1.8.0",
-            "fileVersion": "3.1.8.0"
+            "assemblyVersion": "3.1.12.0",
+            "fileVersion": "3.1.12.0"
           }
         }
       },
-      "MessagePack.Annotations/3.1.8": {
+      "MessagePack.Annotations/3.1.12": {
         "runtime": {
           "lib/netstandard2.0/MessagePack.Annotations.dll": {
-            "assemblyVersion": "3.1.8.0",
-            "fileVersion": "3.1.8.0"
+            "assemblyVersion": "3.1.12.0",
+            "fileVersion": "3.1.12.0"
           }
         }
       },
@@ -294,7 +295,7 @@
       },
       "ExampleThing/1.0.0": {
         "dependencies": {
-          "CFET2Core": "3.3.0-noevent.3",
+          "CFET2Core": "3.3.1",
           "Newtonsoft.Json": "13.0.4"
         },
         "runtime": {
@@ -319,47 +320,47 @@
       "path": "autofac/9.1.0",
       "hashPath": "autofac.9.1.0.nupkg.sha512"
     },
-    "CFET2Core/3.3.0-noevent.3": {
+    "CFET2Core/3.3.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-uTgCxa2WvUjz4U848fTFpWZqwv8UhcPSu3hfIF8BAfDIHadNOOx38/fxE7Rt830z9vWDdQxgO3Z98F9vpU2VbA==",
-      "path": "cfet2core/3.3.0-noevent.3",
-      "hashPath": "cfet2core.3.3.0-noevent.3.nupkg.sha512"
+      "sha512": "sha512-EC02i4GNmLSGbpqldnJ6bEQcqeTur42Os2o2Q5PBLZdhKVFmrgMEWHrt9Gqo0e+/reYvWoKwZSl76u1Ju2eZTA==",
+      "path": "cfet2core/3.3.1",
+      "hashPath": "cfet2core.3.3.1.nupkg.sha512"
     },
-    "Jtext103.CFET2.HTTPCommunicationModule/1.1.0-noevent.3": {
+    "Jtext103.CFET2.HTTPCommunicationModule/1.1.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-2waCIo0kMUXDmUwBnZkX6lPGZ2jHReQ1VxVB4ZUm88sVtXkfRmiI2QTpl7CucjS19trL6PVQex4v4APMFtmVew==",
-      "path": "jtext103.cfet2.httpcommunicationmodule/1.1.0-noevent.3",
-      "hashPath": "jtext103.cfet2.httpcommunicationmodule.1.1.0-noevent.3.nupkg.sha512"
+      "sha512": "sha512-aqDORBqSnDS/xHurW1s6IVes2DkXoWjUex+Vl/Gsooj4k9EoIr9Ck7q81k2raYIq6S38ebRRlyIGecvV1/lEeA==",
+      "path": "jtext103.cfet2.httpcommunicationmodule/1.1.3",
+      "hashPath": "jtext103.cfet2.httpcommunicationmodule.1.1.3.nupkg.sha512"
     },
-    "Jtext103.CFET2.MQTTCommunicationModule/1.1.0-noevent.3": {
+    "Jtext103.CFET2.MQTTCommunicationModule/1.1.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ywvzSHH+OAKxe37Z3fjIcReP8Ffgi9EKsipAcK/gkPzxieTJurUTNVhENYrFBjAcWTwi6wjc2dGpS9QlucYm6A==",
-      "path": "jtext103.cfet2.mqttcommunicationmodule/1.1.0-noevent.3",
-      "hashPath": "jtext103.cfet2.mqttcommunicationmodule.1.1.0-noevent.3.nupkg.sha512"
+      "sha512": "sha512-p0PweAs/pUb+SBuKXn/QyTT8nfb0v26bonCHzMvMNlypd05cKjQUPuo5ZML6vSBNPk0om3rEDNJ6utY12QLKbw==",
+      "path": "jtext103.cfet2.mqttcommunicationmodule/1.1.4",
+      "hashPath": "jtext103.cfet2.mqttcommunicationmodule.1.1.4.nupkg.sha512"
     },
-    "Jtext103.CFET2.WebSocketCommunicationModule/1.2.0-noevent.3": {
+    "Jtext103.CFET2.WebSocketCommunicationModule/1.2.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-t4dCQxRZC0dEpCUYHa8oTg7x7n1diH3xZe8Jqzugy2Vs6yikVAntoJT1/De68Cl0jwixKs4b/JLMcDbh4Kc3iA==",
-      "path": "jtext103.cfet2.websocketcommunicationmodule/1.2.0-noevent.3",
-      "hashPath": "jtext103.cfet2.websocketcommunicationmodule.1.2.0-noevent.3.nupkg.sha512"
+      "sha512": "sha512-x4UsWzbPVQa2Hzl6mvT70WmsHb2MrvBNBbsofqGDjy3DdzNDr5CST3bfMUJpEXyWmrGJ9aEqMayOom3yxbDTpQ==",
+      "path": "jtext103.cfet2.websocketcommunicationmodule/1.2.3",
+      "hashPath": "jtext103.cfet2.websocketcommunicationmodule.1.2.3.nupkg.sha512"
     },
-    "MessagePack/3.1.8": {
+    "MessagePack/3.1.12": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Qk2q+9FVxnMSp+NQ9y3SLz3HqWe7Rg3KRMHhBX28FkKUoOeP9YIU86mA4pFOxDDjUIRA9e7Ssbxs/LwWUcAzPw==",
-      "path": "messagepack/3.1.8",
-      "hashPath": "messagepack.3.1.8.nupkg.sha512"
+      "sha512": "sha512-m1QEsd59gUj82ji5tEQbZiyjV6y0F7cYfGVhil6pAlNZpyzR7ze9TucMu4lPpi8cZAV8aNl3D9/T9J1HbFz15Q==",
+      "path": "messagepack/3.1.12",
+      "hashPath": "messagepack.3.1.12.nupkg.sha512"
     },
-    "MessagePack.Annotations/3.1.8": {
+    "MessagePack.Annotations/3.1.12": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-SitOtZ4tOlAZZPF7p52M7143F+Cuz7o/aU0MrtAXX0+ZkPXzDNroOFhzzE2ogMFThsoEW/E6akXVVcBFM9ZKaw==",
-      "path": "messagepack.annotations/3.1.8",
-      "hashPath": "messagepack.annotations.3.1.8.nupkg.sha512"
+      "sha512": "sha512-LdI67sY7F3KK+JsrG02+DP1XFkowaZSoyfL2M88hjm1MOOsjf8amBLAJolV+zxoPUZf3uGbKzq1cMQD8PlpSpA==",
+      "path": "messagepack.annotations/3.1.12",
+      "hashPath": "messagepack.annotations.3.1.12.nupkg.sha512"
     },
     "Microsoft.CodeAnalysis.Common/5.3.0": {
       "type": "package",
