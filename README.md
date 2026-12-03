@@ -21,7 +21,7 @@ CFET2 的宿主应用与交互式命令行。它初始化 `CFET2Host`、挂载 T
 
 ### 依赖与本地验证
 
-独立检出本仓库即可从 NuGet.org 还原 Core `3.3.1`、HTTP `1.1.3`、WebSocket `1.2.3`、MQTT `1.1.4` 和 MessagePack `3.1.12`。ExampleThing 同样引用 Core `3.3.1`。CFET2App 以应用程序形式构建和交付。
+独立检出本仓库即可从 NuGet.org 还原 Core `3.3.1`、HTTP `1.1.4`、WebSocket `1.2.3`、MQTT `1.1.4` 和 MessagePack `3.1.12`。ExampleThing 同样引用 Core `3.3.1`。CFET2App 以应用程序形式构建和交付。
 
 ```powershell
 dotnet restore CFET2APP.sln
