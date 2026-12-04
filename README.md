@@ -17,7 +17,25 @@ CFET2 的宿主应用与交互式命令行。它初始化 `CFET2Host`、挂载 T
 
 ## 快速开始
 
-需要 Visual Studio 2026 及 .NET 10 开发环境。
+命令行构建需要 .NET 10 SDK。仅运行已发布程序时，目标机器需要 ASP.NET Core Runtime 10。
+
+### 首次发布和启动
+
+从仓库根目录执行以下命令：
+
+```powershell
+dotnet publish CFET2APP/CFET2APP.csproj -c Release -o artifacts/app
+cd artifacts/app
+dotnet CFET2APP.dll --no-cli
+```
+
+新发布目录包含 `GlobalConfig.json`、`CustomView/CustomViewConfig.json`、`appsettings.json` 和空的 `thingConfig/`。默认 HTTP 监听 `127.0.0.1:8002`，WebSocket 监听 `127.0.0.1:8003`。在另一终端运行以下命令，响应中 WebSocket 的 `State` 应为 `Started`：
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:8002/WebSocketCM/status -Headers @{ Accept = 'application/json' }).CFET2CORE_SAMPLE_VAL.State
+```
+
+再次执行 `dotnet publish` 到同一目录时，只补齐缺失的配置文件，已有的三个配置文件和 `thingConfig/` 中的设备配置均会保留。升级正在运行的宿主时，先停止进程，发布后从同一目录重启。
 
 ### 依赖与本地验证
 
@@ -29,10 +47,9 @@ dotnet build CFET2APP.sln -c Release --no-restore
 $env:CFET_MQTT_INTEGRATION = '1'
 $env:CFET_MOSQUITTO_EXE = '<本机 mosquitto.exe 的完整路径>'
 dotnet test CFET2APP.Tests/CFET2APP.Tests.csproj -c Release --no-build
-dotnet publish CFET2APP/CFET2APP.csproj -c Release -o artifacts/app
 ```
 
-未设置集成测试开关或缺少 Broker 时，相关用例明确跳过，不能算作集成验证通过。运行产物还需按下文准备运行配置。
+未设置集成测试开关或缺少 Broker 时，相关用例明确跳过，不能算作集成验证通过。
 
 ### 开发启动
 
@@ -54,7 +71,7 @@ cd .\CFET2APP\bin\Debug\net10.0
 .\CFET2APP.exe
 ```
 
-当前程序按进程工作目录读取 `GlobalConfig.json`、`thingConfig` 和 `thingDll`。发布或复制程序时，必须将这些运行配置一并放入启动目录；不能在缺少这些文件的仓库根目录直接启动。
+程序按进程工作目录读取配置。手动复制发布目录时，请连同配置文件和 `thingConfig/` 一起复制，并将服务的工作目录设为发布目录。
 
 
 启动后输入 `help` 或具体命令的 `--help` 查看帮助；交互提示符为 `Cfet2>`。
@@ -67,7 +84,7 @@ cd .\CFET2APP\bin\Debug\net10.0
 
 ```json
 {
-  "IP": "http://localhost",
+  "IP": "http://127.0.0.1",
   "Port": "8002",
   "Accept": "Json"
 }
@@ -149,6 +166,12 @@ thingConfig/
 上述配置会把 `YourNamespace.MeterThing` 挂载到 `/device/meter`。`Type` 必须是完整命名空间和类名，`InitObj` 会传给 `TryInit(...)`。当前实现会将该 Thing 的配置目录作为配置文件根目录，因此 Thing 可通过 `getConfigFilePath("MeterConfig.json")` 读取同目录配置。
 
 动态加载的 Thing DLL 必须能被运行程序加载：可放入运行目录下的 `./thingDll`（当前仅扫描第一层），或放入对应 Thing 配置目录的 `dll` 子目录。Thing 类型必须是可由 Autofac 创建的非抽象类，其依赖也必须可解析。当前动态加载示例位于 `CFET2APP/bin/Debug/net10.0/thingConfig/ExampleThing`，挂载路径为 `/ExampleThing`。
+
+#### 升级已部署的 Thing
+
+1. 重新编译 Thing，停止正在使用它的 CFET2App 进程。
+2. 将新 DLL 覆盖到运行目录中与 `CFET2APP.dll` 同级的旧 DLL，并同步本次变更的插件依赖。如果在 `thingDll/` 或设备配置的 `dll/` 中也保留了插件副本，一并更新。加载器首次安装时会从这些目录复制 DLL，目标已存在时会沿用运行目录的副本。
+3. 从原运行目录重启宿主，读取该 Thing 的资源，确认新版本行为。原有挂载路径和设备配置可继续使用。
 
 - [如何做一个 CFET Thing](HowToMakeCfetThings.md) 提供 Thing 开发参考。
 ## 文档

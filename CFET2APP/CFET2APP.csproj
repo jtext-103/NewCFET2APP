@@ -16,12 +16,24 @@
     <PackageReference Include="System.CommandLine" Version="2.0.8" />
   </ItemGroup>
 	
-	<ItemGroup>
-		<None Update="appsettings.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</None>
-	</ItemGroup>
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="PreparePublishedHostConfiguration" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_HostConfig Include="Config/GlobalConfig.json" RelativePath="GlobalConfig.json" />
+      <_HostConfig Include="Config/CustomViewConfig.json" RelativePath="CustomView/CustomViewConfig.json" />
+      <_HostConfig Include="appsettings.json" RelativePath="appsettings.json" />
+      <!-- Keep existing configs in the publish manifest so incremental cleanup preserves them. -->
+      <ResolvedFileToPublish Include="@(_HostConfig)">
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+        <CopyToPublishDirectory Condition="!Exists('$(PublishDir)%(_HostConfig.RelativePath)')">Always</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+    <MakeDir Directories="$(PublishDir)thingConfig" />
+  </Target>
 	
   <ItemGroup>
     <PackageReference Include="CFET2Core" Version="3.3.1" />

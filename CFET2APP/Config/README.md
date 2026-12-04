@@ -1,14 +1,6 @@
 ﻿# CFET2App GlobalConfig.json 配置
 
-`GlobalConfig.example.json` 是源码示例，不会自动覆盖运行目录中的 `GlobalConfig.json`。在应用工作目录准备配置；已有配置只补充所需字段。标准启动还使用 `CustomView/CustomViewConfig.json` 和 `thingConfig/`；空设备目录也应保留。CustomView 的最小配置是 `{"RegularMatches":{}}`。
-
-```powershell
-# 从应用工作目录执行；已有配置不覆盖。
-if (-not (Test-Path -LiteralPath './GlobalConfig.json')) {
-    Copy-Item -LiteralPath '<源码目录>/CFET2APP/Config/GlobalConfig.example.json' -Destination './GlobalConfig.json'
-}
-dotnet '<构建目录>/CFET2APP.dll'
-```
+`dotnet publish` 会在新目录中放入[最小全局配置](GlobalConfig.json)、[最小视图配置](CustomViewConfig.json)和 `appsettings.json`，并创建 `thingConfig/`。从发布目录执行 `dotnet CFET2APP.dll --no-cli` 即可启动。再次发布到同一目录时，已有配置会保留，缺少的文件会按模板补齐。
 
 应用在启动时读取配置，修改后重启生效。`IP`、`Port` 和 `Accept` 必填，其余字段可按需配置。字段名按表中大小写书写。明确要求 JSON 整数的字段使用 `1` 这样的数字。未通过校验的字段会中止启动，表中注明回退的字段会使用缺省值。 [配置文件示例](GlobalConfig.example.json)
 

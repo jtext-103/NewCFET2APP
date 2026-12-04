@@ -24,3 +24,4 @@ NUGET_RELEASE_REVIEW.md
 
 # Generated build outputs
 TestResults/
+/artifacts/app/
