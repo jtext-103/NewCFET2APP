@@ -193,3 +193,13 @@ dotnet test CFET2APP.Tests/CFET2APP.Tests.csproj -c Release --filter 'TestCatego
 真实网络测试按上文设置 `CFET_MQTT_INTEGRATION=1` 和 `CFET_MOSQUITTO_EXE` 后运行完整测试项目；可用 `--filter 'TestCategory=StandardHostIntegration'` 单独选择标准宿主集成。测试自行管理独立 Broker，无需预先启动共享 Broker。
 
 旧 MQTT 文档中的标准宿主结果属于迁移前记录。当前测试入口已经迁入本仓库，后续验收应分别记录 APP 和模块测试的通过、失败、跳过以及所用包版本；本次文档同步未重跑测试，不新增通过数量。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。
+
+## 如何引用
+
+如果您在研究中使用了 [CFET2 App](https://github.com/jtext-103/NewCFET2APP)，请在论文中注明组件名称、版本和仓库地址，并引用以下介绍 CFET 框架的论文。
+
+Wei Zheng, Yuxing Wang, Ming Zhang, Zhou Yang, Yuan Pan. Designing CODAC system for tokamaks using web technology. *Fusion Engineering and Design*, 146 (2019), 2379–2383. [DOI: 10.1016/j.fusengdes.2019.03.195](https://doi.org/10.1016/j.fusengdes.2019.03.195)
